@@ -8,7 +8,8 @@
 }
 
 body {
-    background-image: url("/img/mapa.jpg");
+    /* use relative path so it works on GitHub Pages and local file system */
+    background-image: url("img/mapa.jpg");
     background-size: cover;
     background-position: center;
     height: 100vh;
