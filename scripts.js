@@ -19,21 +19,28 @@ async function traduzir() {
 }
 
 function ouvirVoz() {
-    let voz = window.webkitSpeechRecognition
+    // cross-browser constructor (some mobile browsers use unprefixed API)
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    let reconhecimentoVoz = new voz()
-
-    reconhecimentoVoz.lang = "pt-BR"
-
-    reconhecimentoVoz.onresult = (evento) => {
-        let textoTranscricao = evento.results[0][0].transcript
-
-        inputTexto.value = textoTranscricao
-
-        traduzir()
+    if (!SpeechRecognition) {
+        alert('Reconhecimento de voz não é suportado neste navegador.');
+        return;
     }
 
-    reconhecimentoVoz.start()
+    let reconhecimentoVoz = new SpeechRecognition();
+    reconhecimentoVoz.lang = "pt-BR";
+    reconhecimentoVoz.interimResults = false; // only final results
 
+    reconhecimentoVoz.onresult = (evento) => {
+        let textoTranscricao = evento.results[0][0].transcript;
+        inputTexto.value = textoTranscricao;
+        traduzir();
+    };
+
+    reconhecimentoVoz.onerror = (e) => {
+        console.error('Erro no reconhecimento de voz:', e);
+    };
+
+    reconhecimentoVoz.start();
 }
 
